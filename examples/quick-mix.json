@@ -1,0 +1,14 @@
+{
+  "name": "api-mix",
+  "base_url": "http://localhost:8080",
+  "clients": 100,
+  "duration": "20s",
+  "thresholds": { "p99": "20ms", "error_rate": 0.01 },
+  "requests": [
+    { "name": "get_user", "path": "/users/{{randInt 1 10000}}", "weight": 70 },
+    { "name": "create_order", "method": "POST", "path": "/orders", "weight": 25,
+      "headers": { "Content-Type": "application/json" },
+      "body": "{\"item\":\"{{uuid}}\",\"qty\":{{randInt 1 5}}}" },
+    { "name": "health", "path": "/health", "weight": 5 }
+  ]
+}

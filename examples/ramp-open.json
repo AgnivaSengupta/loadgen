@@ -1,0 +1,16 @@
+{
+  "name": "ramp-open",
+  "base_url": "http://localhost:8080",
+  "model": "open",
+  "timeout": "2s",
+  "stages": [
+    { "duration": "5s",  "target": 200 },
+    { "duration": "10s", "target": 200 },
+    { "duration": "3s",  "target": 1000 },
+    { "duration": "5s",  "target": 0 }
+  ],
+  "requests": [
+    { "name": "get_item", "path": "/items/{{randInt 1 500}}" }
+  ],
+  "thresholds": { "p95": "50ms", "error_rate": 0.005, "min_rps": 100 }
+}

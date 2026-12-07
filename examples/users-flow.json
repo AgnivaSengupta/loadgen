@@ -1,0 +1,22 @@
+{
+  "name": "users-flow",
+  "base_url": "http://localhost:8080",
+  "clients": 20,
+  "duration": "15s",
+  "think_time": "100ms",
+  "data": { "file": "users.csv", "mode": "sequential" },
+  "requests": [
+    { "name": "login", "method": "POST", "path": "/login",
+      "headers": { "Content-Type": "application/json" },
+      "body": "{\"email\":\"{{data.email}}\",\"password\":\"{{data.password}}\"}" },
+    { "name": "profile", "path": "/users/{{var.user_id}}", "headers": { "Authorization": "Bearer {{var.token}}" } },
+    { "name": "orders", "path": "/users/{{var.user_id}}/orders", "headers": { "Authorization": "Bearer {{var.token}}" } },
+    { "name": "notifications", "path": "/notifications", "headers": { "Authorization": "Bearer {{var.token}}" } }
+  ],
+  "flows": [
+    { "name": "session", "steps": [
+      { "request": "login", "extract": { "token": "$.access_token", "user_id": "$.user.id" } },
+      { "parallel": ["profile", "orders", "notifications"] }
+    ] }
+  ]
+}
